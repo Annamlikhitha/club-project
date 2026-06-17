@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Club | Innovate. Collaborate. Lead.</title>
+    <meta name="description" content="Join the largest student tech community. Hackathons, workshops, seminars and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon"></span>
+            College Club
+        </div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#events">Events</a>
+            <a href="#about">About</a>
+            <button id="theme-toggle" class="icon-btn" title="Toggle Dark Mode">🌓</button>
+            <button id="nav-login-btn" class="btn btn-outline">Login</button>
+            <button id="nav-register-btn" class="btn btn-primary">Join Now</button>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN APP ===== -->
+    <main id="app-container">
+
+        <!-- ================================================
+             VIEW 1 — LANDING PAGE
+        ================================================ -->
+        <section id="view-landing" class="view hidden">
+
+            <!-- Hero -->
+            <section id="hero" class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Innovate.<br>
+                        Collaborate.<br>
+                        <span>Lead.</span>
+                    </h1>
+                    <p class="hero-subtitle">Join the largest student tech community.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" onclick="showAuth('register')">
+                            🚀 Join Now
+                        </button>
+                        <a href="#events" class="btn btn-outline btn-large">
+                            📅 Explore Events
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <h3>500+</h3>
+                        <p>Members</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>50+</h3>
+                        <p>Events</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>10+</h3>
+                        <p>Domains</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events -->
+            <section id="events" class="events-section">
+                <div class="section-header">
+                    <h2>Upcoming Events</h2>
+                    <p>Discover hackathons, workshops, seminars and competitions.</p>
+                </div>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-image"></div>
+                        <div class="event-info">
+                            <span class="event-date">Oct 15, 2026</span>
+                            <h3>Annual Hackathon</h3>
+                            <p>48 hours of non-stop coding, building, and presenting awesome projects.</p>
+                            <button class="btn btn-outline" onclick="showAuth('register')">Register Now</button>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-image"></div>
+                        <div class="event-info">
+                            <span class="event-date">Oct 20, 2026</span>
+                            <h3>AI / ML Workshop</h3>
+                            <p>Hands-on session with the latest AI frameworks and real-world datasets.</p>
+                            <button class="btn btn-outline" onclick="showAuth('register')">Register Now</button>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-image"></div>
+                        <div class="event-info">
+                            <span class="event-date">Nov 02, 2026</span>
+                            <h3>Tech Symposium</h3>
+                            <p>Industry guest speakers from top tech companies sharing insights.</p>
+                            <button class="btn btn-outline" onclick="showAuth('register')">Register Now</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </section><!-- end view-landing -->
+
+        <!-- ================================================
+             VIEW 2 — LOGIN / REGISTER (Sliding Panel)
+        ================================================ -->
+        <section id="view-auth" class="view active">
+            <button class="close-btn" onclick="showLanding()" title="Back to Home">✕</button>
+
+            <div class="auth-container" id="auth-container">
+
+                <!-- ── SIGN-UP FORM (left slot, hidden by default) ── -->
+                <div class="form-container sign-up-container">
+                    <form id="multi-step-form" onsubmit="event.preventDefault()">
+                        <h2>Create Account</h2>
+
+                        <!-- Stepper -->
+                        <div class="stepper">
+                            <div class="step active" data-step="1">1</div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="2">2</div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="3">3</div>
+                            <div class="step-line"></div>
+                            <div class="step" data-step="4">4</div>
+                        </div>
+
+                        <!-- Step 1 -->
+                        <div class="form-step active">
+                            <h3>Personal Details</h3>
+                            <input type="text"     placeholder="Full Name"  required />
+                            <input type="email"    placeholder="Email"      required />
+                            <input type="password" placeholder="Password"   required />
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-primary btn-next">Next →</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="form-step">
+                            <h3>Academic Info</h3>
+                            <input type="text" placeholder="Roll Number / ID" required />
+                            <select required>
+                                <option value="" disabled selected>Select Department</option>
+                                <option value="cs">Computer Science</option>
+                                <option value="it">Information Technology</option>
+                                <option value="ee">Electrical Engineering</option>
+                                <option value="me">Mechanical Engineering</option>
+                            </select>
+                            <input type="number" placeholder="Year of Study (e.g. 2)" min="1" max="5" required />
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-outline btn-prev">← Back</button>
+                                <button type="button" class="btn btn-primary btn-next">Next →</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="form-step">
+                            <h3>Skills &amp; Links</h3>
+                            <input type="text" placeholder="Primary Skills (e.g. React, Python)" />
+                            <input type="url"  placeholder="GitHub Profile URL" />
+                            <input type="url"  placeholder="LinkedIn Profile URL" />
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-outline btn-prev">← Back</button>
+                                <button type="button" class="btn btn-primary btn-next">Review →</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="form-step">
+                            <h3>Review &amp; Submit</h3>
+                            <p class="review-text">
+                                🎉 Almost there! Please review all your details before submitting.
+                                You can go back to edit any section.
+                            </p>
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-outline btn-prev">← Back</button>
+                                <button type="submit" class="btn btn-primary">Sign Up ✓</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div><!-- end sign-up-container -->
+
+                <!-- ── SIGN-IN FORM (right slot, visible by default) ── -->
+                <div class="form-container sign-in-container">
+                    <form onsubmit="event.preventDefault()">
+                        <h2>Welcome Back</h2>
+
+                        <div class="social-container">
+                            <a href="#" class="social" title="Google">G</a>
+                            <a href="#" class="social" title="LinkedIn">in</a>
+                        </div>
+
+                        <span>or use your email</span>
+
+                        <input type="email"    placeholder="Email"    required />
+                        <input type="password" placeholder="Password" required />
+
+                        <a href="#" class="forgot-pass" onclick="showChangePassword(); return false;">
+                            Forgot password?
+                        </a>
+
+                        <button type="submit" class="btn btn-primary btn-auth">Login</button>
+
+                        <p class="switch-text">
+                            Don't have an account?
+                            <a href="#" onclick="togglePanel(true); return false;">Register here</a>
+                        </p>
+                    </form>
+                </div><!-- end sign-in-container -->
+
+                <!-- ── SLIDING GRADIENT OVERLAY ── -->
+                <div class="overlay-container">
+                    <div class="overlay">
+
+                        <!-- Shown when Login is active → prompts to Register -->
+                        <div class="overlay-panel overlay-left">
+                            <h2>New Here?</h2>
+                            <p>Sign up and become part of our growing student community!</p>
+                            <button class="btn btn-outline-white" id="signUp">Register Here</button>
+                        </div>
+
+                        <!-- Shown when Register is active → prompts to Login -->
+                        <div class="overlay-panel overlay-right">
+                            <h2>Welcome Back!</h2>
+                            <p>Already have an account? Login to continue your journey.</p>
+                            <button class="btn btn-outline-white" id="signIn">Login Here</button>
+                        </div>
+
+                    </div>
+                </div><!-- end overlay-container -->
+
+            </div><!-- end auth-container -->
+        </section><!-- end view-auth -->
+
+        <!-- ================================================
+             VIEW 3 — CHANGE PASSWORD
+        ================================================ -->
+        <section id="view-change-password" class="view hidden">
+            <button class="close-btn" onclick="showAuth('login')" title="Back to Login">✕</button>
+
+            <div class="change-password-card">
+
+                <!-- Left gradient panel -->
+                <div class="cp-left">
+                    <div class="lock-icon">🔐</div>
+                    <h2>Security First,<br>Always</h2>
+                    <p>Keep your account safe with a strong and unique password you haven't used before.</p>
+                </div>
+
+                <!-- Right form panel -->
+                <div class="cp-right">
+                    <a href="#" class="back-link" onclick="showAuth('login'); return false;">
+                        ← Back to Login
+                    </a>
+
+                    <h2>Change Password</h2>
+                    <p>For your security, please choose a strong password.</p>
+
+                    <form onsubmit="event.preventDefault(); alert('Password updated successfully!'); showAuth('login');">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" placeholder="Enter your current password" required />
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" placeholder="Enter a new password" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password" placeholder="Confirm your new password" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:0.75rem;">
+                            Update Password
+                        </button>
+                        <button type="button" class="btn btn-outline" style="width:100%;"
+                                onclick="showAuth('login')">
+                            Cancel
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section><!-- end view-change-password -->
+
+    </main><!-- end app-container -->
+
+    <!-- JS -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/landing.js"></script>
+
+</body>
+</html>
